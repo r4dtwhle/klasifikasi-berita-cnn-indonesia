@@ -121,6 +121,20 @@ def stem_word(word: str) -> str:
     return _stemmer.stem(word)
 
 
+def load_stem_cache(cache_path) -> int:
+    """Muat cache stemming (JSON kata -> kata dasar) bila ada; kembalikan jumlah kata.
+
+    Dipakai aplikasi: tanpa cache, stemming satu artikel bisa memakan beberapa detik.
+    """
+    import json
+    from pathlib import Path
+
+    if Path(cache_path).exists():
+        _STEM_CACHE.update(json.loads(Path(cache_path).read_text(encoding="utf-8")))
+        stem_word.cache_clear()
+    return len(_STEM_CACHE)
+
+
 def _stem_batch(words: list[str]) -> list[str]:
     return [_stemmer.stem(w) for w in words]
 

@@ -1,28 +1,29 @@
-# Tema Cobalt (Hallmark). Warna adalah padanan hex dari token OKLCH di app/tokens.css.
+# Tema bergaya portal berita (merah, hitam, putih), terinspirasi CNN Indonesia.
+# Warna harus sama dengan token di app/tokens.css. Tidak memakai logo atau font resmi CNN.
 [client]
 toolbarMode = "viewer"
 
 [theme]
 base = "light"
-primaryColor = "#0462d3"
-backgroundColor = "#f8fbfe"
-secondaryBackgroundColor = "#eff3f8"
-textColor = "#111825"
-borderColor = "#dadee4"
-dataframeBorderColor = "#dadee4"
-dataframeHeaderBackgroundColor = "#eff3f8"
-dataframeHeaderTextColor = "#5d646e"
-linkColor = "#0462d3"
-codeTextColor = "#111825"
-codeBackgroundColor = "#eff3f8"
+primaryColor = "#cc0000"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f5f5"
+textColor = "#0c0c0c"
+borderColor = "#e6e6e6"
+dataframeBorderColor = "#e6e6e6"
+dataframeHeaderBackgroundColor = "#f5f5f5"
+dataframeHeaderTextColor = "#404040"
+linkColor = "#cc0000"
+codeTextColor = "#0c0c0c"
+codeBackgroundColor = "#f5f5f5"
 showWidgetBorder = true
-baseRadius = "6px"
-buttonRadius = "6px"
+baseRadius = "2px"
+buttonRadius = "2px"
 baseFontSize = 16
-font = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap"
-headingFont = "'Familjen Grotesk':https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&display=swap"
+font = "'Libre Franklin':https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap"
+headingFont = "'Libre Franklin':https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap"
 codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
-headingFontWeights = [600, 600, 600, 500, 500, 500]
-metricValueFontWeight = 600
-chartCategoricalColors = ["#0462d3", "#7ba1d3", "#363e49", "#aec3de", "#5d646e", "#0040bb"]
-chartSequentialColors = ["#f8fbfe", "#e3f0ff", "#d0dceb", "#aec3de", "#7ba1d3", "#4a81cc", "#0462d3", "#0040bb", "#003d98", "#111825"]
+headingFontWeights = [800, 800, 800, 700, 700, 700]
+metricValueFontWeight = 800
+chartCategoricalColors = ["#cc0000", "#0c0c0c", "#9a9a9a", "#6e6e6e", "#c4c4c4", "#a30000"]
+chartSequentialColors = ["#ffffff", "#fdeeee", "#f9d2d0", "#f2aaa6", "#e97d77", "#dd4a45", "#cc0000", "#a30000", "#7a0000", "#4a0000"]

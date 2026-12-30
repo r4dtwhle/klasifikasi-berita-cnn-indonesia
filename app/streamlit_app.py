@@ -4,7 +4,8 @@ Prototipe Streamlit — Klasifikasi Kategori Berita CNN Indonesia.
 Jalankan dari folder proyek:
     streamlit run app/streamlit_app.py
 
-Tampilan: tema Cobalt (Hallmark). Warna dan font ada di app/tokens.css,
+Tampilan: tema bergaya portal berita (merah, hitam, putih), terinspirasi CNN Indonesia
+tanpa memakai logo atau font resminya. Warna dan font ada di app/tokens.css,
 app/style.css dan .streamlit/config.toml.
 """
 from __future__ import annotations
@@ -31,18 +32,20 @@ MODEL_PATH = ROOT / "models" / "model_final.joblib"
 META_PATH = ROOT / "models" / "model_meta.json"
 RES = ROOT / "reports" / "results"
 DATA_CLEAN = ROOT / "data" / "processed" / "news_clean.csv"
+STEM_CACHE = ROOT / "data" / "processed" / "stem_cache.json"
 EDA_SUMMARY = ROOT / "data" / "summary" / "eda_summary.json"  # dipakai bila dataset lengkap tidak ada
 APP = Path(__file__).resolve().parent
 
 st.set_page_config(page_title="Klasifikasi berita CNN Indonesia", page_icon=":material/newspaper:",
                    layout="wide", initial_sidebar_state="collapsed")
 
-# Padanan hex token Cobalt (app/tokens.css) untuk grafik Altair dan word cloud,
+# Salinan warna app/tokens.css untuk grafik Altair dan word cloud,
 # yang tidak bisa membaca variabel CSS.
 TOKEN = {
-    "paper": "#f8fbfe", "paper-3": "#e3e8ef", "ink": "#111825", "ink-2": "#363e49", "muted": "#5d646e",
-    "rule": "#dadee4", "accent": "#0462d3", "accent-deep": "#0040bb", "accent-ink": "#f8fbfe",
-    "glyph-1": "#d0dceb", "glyph-2": "#aec3de", "glyph-3": "#7ba1d3", "glyph-4": "#4a81cc",
+    "paper": "#ffffff", "paper-3": "#e6e6e6", "ink": "#0c0c0c", "ink-2": "#404040", "muted": "#6e6e6e",
+    "rule": "#e6e6e6", "accent": "#cc0000", "accent-deep": "#a30000", "accent-ink": "#ffffff",
+    "heat-0": "#f5f5f5", "heat-1": "#f2aaa6",
+    "glyph-1": "#dedede", "glyph-2": "#c4c4c4", "glyph-3": "#9a9a9a", "glyph-4": "#6e6e6e",
 }
 
 CONTOH = {
@@ -72,6 +75,7 @@ st.html(f"<style>{stylesheet()}</style>")
 def load_model():
     if not MODEL_PATH.exists():
         return None, {}
+    pp.load_stem_cache(STEM_CACHE)
     meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {}
     return joblib.load(MODEL_PATH), meta
 
@@ -160,6 +164,16 @@ def prediksi(teks_list: list[str]):
     return bersih, pd.DataFrame(proba, columns=model.classes_)
 
 
+def baca_csv(isi: bytes) -> pd.DataFrame:
+    """Baca CSV berpemisah koma atau titik koma (bawaan Excel Indonesia), UTF-8 atau Windows-1252."""
+    try:
+        teks = isi.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        teks = isi.decode("cp1252", errors="replace")
+    kepala = teks.split("\n", 1)[0]
+    return pd.read_csv(io.StringIO(teks), sep=";" if kepala.count(";") > kepala.count(",") else ",")
+
+
 def bar_h(df: pd.DataFrame, x: str, y: str, fmt: str = ".1%", highlight: str | None = None):
     base = alt.Chart(df).encode(
         x=alt.X(f"{x}:Q", title=None, axis=alt.Axis(format=fmt, grid=True, gridColor=TOKEN["rule"],
@@ -185,7 +199,7 @@ def hasil_html(p: pd.Series, kb: pd.DataFrame) -> str:
         f'<td><div class="track"><i style="--w:{v * 100:.1f}%"></i></div></td>'
         f'<td class="num">{pct(v)}</td></tr>'
         for k, v in p.items())
-    out = (f'<div class="verdict"><p class="label">Prediksi kategori</p>'
+    out = (f'<div class="verdict"><p class="kicker">Prediksi kategori</p>'
            f'<p class="verdict__name">{html.escape(label.capitalize())}</p>'
            f'<p class="verdict__sure">Keyakinan model <b>{pct(yakin)}</b></p>'
            f'<div class="meter" role="img" aria-label="Keyakinan {pct(yakin)}">{meter}</div></div>'
@@ -204,11 +218,11 @@ def hasil_html(p: pd.Series, kb: pd.DataFrame) -> str:
 
 # ------------------------------------------------------------------ top bar
 if model is None:
-    st.html('<header class="bar"><p class="bar__name">Klasifikasi berita</p>'
+    st.html('<header class="bar"><p class="bar__name">Klasifikasi <b>Berita</b></p>'
             '<p class="bar__line">Model belum dimuat</p></header>')
     st.error("Model belum ada. Jalankan `notebooks/04_modeling_skenario.ipynb` terlebih dahulu.")
 else:
-    st.html('<header class="bar"><p class="bar__name">Klasifikasi berita</p>'
+    st.html('<header class="bar"><p class="bar__name">Klasifikasi <b>Berita</b></p>'
             f'<p class="bar__line">{html.escape(meta.get("algoritma", "-"))}, '
             f'F1-macro <b>{pct(meta.get("f1_macro", 0), 2)}</b> pada '
             f'<b>{ribu(meta.get("n_uji", "-"))}</b> berita uji CNN Indonesia</p></header>')
@@ -262,7 +276,11 @@ with tab_pred:
                     if f.name.lower().endswith(".txt"):
                         rows.append({"sumber": f.name, "teks": f.read().decode("utf-8", errors="ignore")})
                     else:
-                        d = pd.read_csv(io.BytesIO(f.read()))
+                        try:
+                            d = baca_csv(f.read())
+                        except (pd.errors.ParserError, pd.errors.EmptyDataError):
+                            st.error(f"{f.name} tidak bisa dibaca sebagai CSV. Periksa pemisah kolom dan tanda kutipnya.")
+                            continue
                         cols_lower = {c.lower(): c for c in d.columns}
                         if "judul" in cols_lower and "isi" in cols_lower:
                             t = d[cols_lower["judul"]].fillna("") + ". " + d[cols_lower["isi"]].fillna("")
@@ -271,18 +289,24 @@ with tab_pred:
                                         if c in cols_lower), d.columns[0])
                             t = d[kol].fillna("").astype(str)
                         rows += [{"sumber": f"{f.name}#{i+1}", "teks": x} for i, x in enumerate(t)]
-                data = pd.DataFrame(rows)
+                data = pd.DataFrame(rows, columns=["sumber", "teks"])
                 data = data[data["teks"].str.strip().str.len() > 0].reset_index(drop=True)
                 st.write(f"{len(data)} teks dibaca.")
+                # hasil disimpan di session_state supaya tidak hilang saat tombol unduh ditekan
+                kunci_data = tuple(data["teks"])
                 if len(data) and st.button("Klasifikasikan semua", type="primary"):
                     with st.spinner("Memproses…"):
-                        _, proba = prediksi(data["teks"].tolist())
+                        st.session_state["hasil_unggah"] = (kunci_data, prediksi(data["teks"].tolist())[1])
+                tersimpan = st.session_state.get("hasil_unggah")
+                if len(data) and tersimpan and tersimpan[0] == kunci_data:
+                    proba = tersimpan[1]
                     data["prediksi"] = proba.idxmax(axis=1)
                     data["keyakinan"] = proba.max(axis=1)
                     c1, c2 = st.columns([2, 1], gap="large")
                     c1.dataframe(
                         data.assign(teks=data["teks"].str[:150] + "…"),
                         width="stretch", hide_index=True,
+                        column_order=["prediksi", "keyakinan", "teks", "sumber"],
                         column_config={"keyakinan": st.column_config.ProgressColumn(
                             format="%.2f", min_value=0, max_value=1)})
                     dist = data["prediksi"].value_counts().rename_axis("kategori").reset_index(name="jumlah")
@@ -320,7 +344,7 @@ with tab_eval:
                 x=alt.X("prediksi:N", title="Prediksi", axis=alt.Axis(labelAngle=0, domain=False, ticks=False)),
                 y=alt.Y("asli:N", title="Asli", axis=alt.Axis(domain=False, ticks=False)),
                 color=alt.Color("nilai:Q", legend=None, scale=alt.Scale(
-                    range=[TOKEN["paper-3"], TOKEN["glyph-2"], TOKEN["accent"], TOKEN["accent-deep"]])),
+                    range=[TOKEN["heat-0"], TOKEN["heat-1"], TOKEN["accent"], TOKEN["accent-deep"]])),
                 tooltip=["asli", "prediksi", alt.Tooltip("nilai:Q", format=fmt)])
             txt = alt.Chart(long).mark_text().encode(
                 x="prediksi:N", y="asli:N", text=alt.Text("nilai:Q", format=fmt),
@@ -330,6 +354,8 @@ with tab_eval:
         with c2:
             st.subheader("Classification report")
             if rep is not None:
+                if "accuracy" in rep.index:   # kolom support baris accuracy berisi nilai accuracy, bukan jumlah data
+                    rep.loc["accuracy", "support"] = rep.loc["macro avg", "support"]
                 st.dataframe(rep.style.format("{:.3f}").format(ribu, subset=["support"]),
                              width="stretch")
 
@@ -353,7 +379,8 @@ with tab_eval:
             if kunci is None:
                 kunci = "variasi"
                 d = d.assign(variasi=d["input"] + ", " + d["rasio_latih_uji"])
-                warna = alt.Color("input:N", title="Input", scale=alt.Scale(range=[TOKEN["glyph-3"], TOKEN["accent"]]))
+                warna = alt.Color("input:N", title="Input", scale=alt.Scale(
+                    domain=["Judul saja", "Judul + isi"], range=[TOKEN["glyph-3"], TOKEN["accent"]]))
             else:
                 terbaik = d.loc[d["f1_macro"].idxmax(), kunci]
                 warna = alt.condition(alt.datum[kunci] == terbaik, alt.value(TOKEN["accent"]),
@@ -396,7 +423,7 @@ with tab_eda:
             from matplotlib.colors import LinearSegmentedColormap
             from wordcloud import WordCloud
             peta = LinearSegmentedColormap.from_list(
-                "cobalt", [TOKEN["glyph-3"], TOKEN["glyph-4"], TOKEN["accent"], TOKEN["accent-deep"], TOKEN["ink"]])
+                "berita", [TOKEN["glyph-3"], TOKEN["glyph-4"], TOKEN["ink"], TOKEN["accent-deep"], TOKEN["accent"]])
             wc_img = WordCloud(width=900, height=450, background_color=TOKEN["paper"], colormap=peta,
                                font_path=None, max_words=100, prefer_horizontal=1.0,
                                ).generate_from_frequencies(cnt).to_array()
@@ -429,7 +456,7 @@ Prototipe klasifikasi kategori berita berbahasa Indonesia untuk tugas akhir mata
 **Tahapan text mining**
 1. Pengumpulan data (scraping)
 2. Preprocessing: hapus boilerplate, case folding, cleaning, tokenizing, stopword removal, stemming (Sastrawi)
-3. Ekstraksi fitur: BoW, TF-IDF, word embedding
+3. Ekstraksi fitur: BoW, TF-IDF, Word2Vec, LSA
 4. Pemodelan: Multinomial Naive Bayes, Logistic Regression, Linear SVM
 5. Evaluasi: accuracy, precision, recall, F1-macro, confusion matrix, 5 skenario pengujian
 6. Prototipe Streamlit (aplikasi ini)
@@ -437,3 +464,9 @@ Prototipe klasifikasi kategori berita berbahasa Indonesia untuk tugas akhir mata
     if log is not None:
         st.subheader("Jumlah data per tahap cleaning")
         st.dataframe(log, hide_index=True)
+
+# ------------------------------------------------------------------ footer
+st.html('<footer class="foot"><p class="foot__name">Klasifikasi <b>Berita</b></p>'
+        '<p>Final project Text Mining, Kelompok 2 Kelas A, Institut Teknologi Sepuluh Nopember. '
+        'Data berita milik CNN Indonesia, dipakai hanya untuk keperluan akademik. '
+        'Aplikasi ini bukan situs resmi dan tidak berafiliasi dengan CNN Indonesia.</p></footer>')

@@ -50,7 +50,7 @@ streamlit run app/streamlit_app.py
 
 ## Skenario pengujian
 1. Variasi preprocessing (stopword removal / stemming)
-2. Metode ekstraksi fitur (BoW, TF-IDF, word embedding)
+2. Metode ekstraksi fitur (BoW, TF-IDF, Word2Vec, LSA)
 3. Perbandingan algoritma (Naive Bayes, Logistic Regression, Linear SVM)
 4. Input judul saja vs judul + isi × rasio data latih:uji
 5. Hyperparameter tuning (GridSearchCV)
