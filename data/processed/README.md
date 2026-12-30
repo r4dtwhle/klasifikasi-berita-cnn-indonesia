@@ -1,27 +1,32 @@
-# data/processed
+# data/processed: Hasil Pembersihan
 
-Hasil *cleaning* dan *preprocessing* dari `notebooks/03_preprocessing.ipynb`.
+Folder ini berisi keluaran [`notebooks/03_preprocessing.ipynb`](../../notebooks/03_preprocessing.ipynb).
 
-| Berkas | Ada di repo | Isi |
+> Jalankan semua perintah dari folder utama repositori.
+> Gambaran umum proyek dan hasil model ada di [README utama](../../README.md).
+
+## Berkas
+
+| Berkas | Di GitHub | Isi |
 |---|---|---|
-| `log_cleaning.csv` | Ya | Jumlah data setelah tiap tahap *cleaning* |
-| `stem_cache.json` | Ya | 66.392 pasangan kata dan kata dasarnya, supaya *stemming* tidak dihitung ulang |
-| `news_clean.csv` | Tidak | 8.754 artikel bersih yang dipakai notebook 04 |
+| [`log_cleaning.csv`](log_cleaning.csv) | Ya | Jumlah data pada tiap tahap pembersihan |
+| [`stem_cache.json`](stem_cache.json) | Ya | 66.392 kata dan kata dasarnya. Dibaca aplikasi, jangan dihapus |
+| `news_clean.csv` | Tidak | 8.754 artikel bersih |
 
-## Tahap *cleaning*
+## Tahap Pembersihan
 
 | Tahap | Jumlah data |
 |---|---|
 | Data mentah | 8.788 |
-| Hapus judul atau isi kosong | 8.784 |
-| Hanya berita teks | 8.771 |
-| Hapus duplikat URL | 8.771 |
-| Hapus duplikat judul | 8.768 |
-| Hapus duplikat isi | 8.768 |
-| Hapus *near-duplicate* | 8.755 |
-| Hapus isi kurang dari 50 kata | 8.754 |
+| Penghapusan judul atau isi yang kosong | 8.784 |
+| Penyaringan berita teks | 8.771 |
+| Penghapusan duplikat URL | 8.771 |
+| Penghapusan duplikat judul | 8.768 |
+| Penghapusan duplikat isi | 8.768 |
+| Penghapusan *near-duplicate* (300 karakter pertama sama) | 8.755 |
+| Penghapusan isi kurang dari 50 kata | 8.754 |
 
-## Kolom teks di `news_clean.csv`
+## Kolom Teks `news_clean.csv`
 
 | Kolom | *Stopword removal* | *Stemming* |
 |---|---|---|
@@ -30,4 +35,8 @@ Hasil *cleaning* dan *preprocessing* dari `notebooks/03_preprocessing.ipynb`.
 | `text_stem` | Tidak | Ya |
 | `text_final` | Ya | Ya |
 
-`stem_cache.json` juga dibaca aplikasi, jadi jangan dihapus. Untuk membuat ulang `news_clean.csv`, siapkan `data/raw/news_raw.csv` lalu jalankan notebook 03.
+Kolom `text_final` dipakai model final.
+
+---
+
+*Kembali ke [README utama](../../README.md).*

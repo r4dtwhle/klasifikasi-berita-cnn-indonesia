@@ -1,43 +1,55 @@
-# app
+# app: Prototipe Streamlit
 
-Prototipe Streamlit untuk mengklasifikasikan berita berbahasa Indonesia ke enam kategori.
+Folder ini berisi aplikasi yang mengelompokkan teks berita ke dalam enam kategori. Versi daring: https://klasifikasi-berita-cnn-indonesia-crfvp5z5fclexdhxgfvtay.streamlit.app/
 
-**Aplikasi online:** https://klasifikasi-berita-cnn-indonesia-crfvp5z5fclexdhxgfvtay.streamlit.app/
+> Jalankan semua perintah dari folder utama repositori.
+> Gambaran umum proyek dan hasil model ada di [README utama](../README.md).
 
-## Isi folder
+## Berkas
 
 | Berkas | Fungsi |
 |---|---|
-| `streamlit_app.py` | Aplikasi utama |
-| `tokens.css` | Warna, ukuran huruf, dan jarak yang dipakai seluruh tampilan |
-| `base.css` | Gaya dasar elemen HTML |
-| `style.css` | Tema portal berita (merah, hitam, putih) untuk komponen Streamlit |
-| `requirements.txt` | Dependensi khusus aplikasi, dipakai Streamlit Community Cloud |
+| [`streamlit_app.py`](streamlit_app.py) | Aplikasi utama |
+| [`tokens.css`](tokens.css) | Warna, ukuran huruf, dan jarak |
+| [`base.css`](base.css) | Gaya dasar elemen HTML |
+| [`style.css`](style.css) | Tema portal berita (merah, hitam, dan putih) |
+| [`requirements.txt`](requirements.txt) | Pustaka khusus aplikasi, dipakai Streamlit Community Cloud |
 
-## Tab aplikasi
+## *Tab* Aplikasi
 
-1. **Klasifikasi**: tempel teks atau unggah berkas `.txt` / `.csv`, lalu lihat kategori, probabilitas, dan kata pendorongnya. Hasil unggahan dapat diunduh sebagai `.csv`.
-2. **Evaluasi model**: metrik, *confusion matrix*, *classification report*, dan hasil lima skenario.
-3. **Eksplorasi data**: distribusi kategori, kata yang sering muncul, dan contoh berita.
-4. **Tentang**: penjelasan dataset dan metode.
+| *Tab* | Fungsi |
+|---|---|
+| Klasifikasi | Mengklasifikasikan teks yang diketik atau ditempel, atau berkas `.txt` dan `.csv` yang diunggah |
+| Evaluasi model | Menampilkan metrik, parameter terbaik, *confusion matrix*, *classification report*, dan hasil lima skenario |
+| Eksplorasi data | Menampilkan jumlah berita, sebaran per kategori, *word cloud*, kata terbanyak, dan contoh berita |
+| Tentang | Memuat ringkasan *dataset*, tahapan *text mining*, dan jumlah data pada tiap tahap pembersihan |
 
-Untuk unggahan, `.txt` berisi satu berita per berkas, sedangkan `.csv` berisi satu berita per baris.
+Satu berkas `.txt` berisi satu berita. Berkas `.csv` berisi satu berita per baris, dengan kolom `isi`, `teks`, `text`, atau `judul`. Hasilnya dapat diunduh sebagai `.csv`.
 
-## Menjalankan di komputer sendiri
-
-Jalankan dari akar repo, bukan dari folder ini, dengan Python 3.12:
+## Menjalankan
 
 ```bash
-pip install -r app/requirements.txt
+python -m pip install -r app/requirements.txt
 streamlit run app/streamlit_app.py
 ```
 
-## Berkas yang dibaca aplikasi
+Aplikasi terbuka di `http://localhost:8501`.
 
-- `models/model_final.joblib` dan `models/model_meta.json`
-- `reports/results/*.csv`
-- `data/processed/stem_cache.json` dan `data/processed/log_cleaning.csv`
-- `data/summary/eda_summary.json`, dipakai bila `data/processed/news_clean.csv` tidak ada
-- `src/preprocess.py`, agar teks pengguna diproses sama seperti data latih
+## Berkas yang Dibaca Aplikasi
 
-Tema terinspirasi CNN Indonesia, tetapi tidak memakai logo atau font resminya. Jika mengubah warna di `tokens.css`, samakan juga `.streamlit/config.toml` dan variabel `TOKEN` di `streamlit_app.py`.
+| Lokasi | Dipakai untuk |
+|---|---|
+| `models/` | Model final dan metriknya |
+| `src/preprocess.py` | Memproses teks pengguna dengan cara yang sama seperti data latih |
+| `data/processed/stem_cache.json` | Mempercepat *stemming* |
+| `data/processed/log_cleaning.csv` | *Tab* Tentang |
+| `data/summary/eda_summary.json` | *Tab* Eksplorasi data, jika `news_clean.csv` tidak ada |
+| `reports/results/` | *Tab* Evaluasi model |
+
+## Mengubah Tampilan
+
+Tema terinspirasi CNN Indonesia, tetapi tidak memakai logo atau fon resminya. Jika warna di `tokens.css` diubah, samakan juga `.streamlit/config.toml` dan variabel `TOKEN` di `streamlit_app.py`.
+
+---
+
+*Kembali ke [README utama](../README.md).*

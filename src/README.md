@@ -1,43 +1,51 @@
-# src
+# src: Skrip Data
 
-Skrip Python untuk pengumpulan dan pengolahan data. Jalankan semuanya dari akar repo.
+Folder ini berisi skrip untuk mengumpulkan dan memproses data.
 
-| Berkas | Fungsi |
-|---|---|
-| `scraper.py` | Mengumpulkan URL dan isi artikel CNN Indonesia |
-| `preprocess.py` | Modul *preprocessing* yang dipakai notebook dan aplikasi |
-| `build_eda_summary.py` | Membuat `data/summary/eda_summary.json` |
+> Jalankan semua perintah dari folder utama repositori.
+> Gambaran umum proyek dan hasil model ada di [README utama](../README.md).
 
-## `scraper.py`
+## Berkas
 
-```bash
-# kumpulkan URL, lalu isi artikel
-python src/scraper.py all --start 2026-01-01 --end 2026-11-30 --per-category 1600
-
-# hanya isi artikel, dari urls.csv yang sudah ada
-python src/scraper.py articles --workers 3
-```
-
-| Argumen | Bawaan | Arti |
+| Urutan | Berkas | Fungsi |
 |---|---|---|
-| `urls`, `articles`, `all` | wajib | Tahap yang dijalankan |
+| 1 | [`scraper.py`](scraper.py) | Mengumpulkan URL dan isi artikel |
+| 2 | [`preprocess.py`](preprocess.py) | Modul *preprocessing* untuk *notebook* dan aplikasi |
+| 3 | [`build_eda_summary.py`](build_eda_summary.py) | Membuat `data/summary/eda_summary.json` |
+
+## Perintah
+
+| Perintah | Kegunaan |
+|---|---|
+| `python src/scraper.py urls` | Mengumpulkan URL saja |
+| `python src/scraper.py articles` | Mengambil isi artikel dari `urls.csv` |
+| `python src/scraper.py all` | Menjalankan kedua tahap |
+| `python src/build_eda_summary.py` | Membuat ringkasan untuk aplikasi |
+
+| Argumen `scraper.py` | Nilai bawaan | Arti |
+|---|---|---|
 | `--start`, `--end` | 2026-01-01, 2026-11-30 | Periode berita |
-| `--per-category` | 1600 | Jumlah URL per kategori |
-| `--categories` | keenam kategori | Kategori yang diambil |
-| `--delay` | 1.0 | Jeda (detik) antarpermintaan per *worker* |
+| `--per-category` | 1600 | Kuota URL per kategori |
+| `--categories` | Keenam kategori | Kategori yang diambil |
+| `--delay` | 1.0 | Jeda antar-*request* per *worker* (detik) |
 | `--workers` | 3 | Jumlah *worker* |
 | `--urls-csv`, `--out` | `data/raw/` | Lokasi berkas |
 
-Skrip bisa dihentikan dan dilanjutkan; data yang sudah tersimpan akan dilewati.
+*Scraper* dapat dihentikan dan dilanjutkan. Data yang sudah tersimpan akan dilewati.
 
-## `preprocess.py`
+## Tahapan *Preprocessing*
 
-Tahapannya: buang *boilerplate* → *case folding* → *cleaning* → tokenisasi → *stopword removal* → *stemming* (Sastrawi).
+1. Penghapusan *boilerplate* dan nama media.
+2. *Case folding*.
+3. *Cleaning*: penghapusan URL, surel, angka, tanda baca, dan simbol.
+4. Tokenisasi.
+5. *Stopword removal* dengan daftar Sastrawi ditambah kata umum berita.
+6. *Stemming* dengan Sastrawi.
 
-```python
-from preprocess import preprocess
+## Aturan Perubahan
 
-preprocess("Pemerintah mengumumkan kebijakan baru.", stopword=True, stemming=True)
-```
+Jika `preprocess.py` diubah, jalankan ulang *notebook* 03 dan 04. Tanpa itu, teks masukan aplikasi diproses dengan cara yang berbeda dari data latih.
 
-Jika modul ini diubah, jalankan ulang notebook 03 dan 04 agar model tetap sesuai dengan teks masukan aplikasi.
+---
+
+*Kembali ke [README utama](../README.md).*

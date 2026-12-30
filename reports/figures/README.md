@@ -1,8 +1,10 @@
-# reports/figures
+# reports/figures: Grafik
 
-Angka di awal nama berkas menunjukkan notebook asalnya.
+Folder ini berisi grafik dari ketiga *notebook*. Angka di awal nama berkas menunjukkan *notebook* asalnya.
 
-## 02: eksplorasi data
+> Gambaran umum proyek dan hasil model ada di [README utama](../../README.md).
+
+## Eksplorasi Data (`02_eda.ipynb`)
 
 | Berkas | Isi |
 |---|---|
@@ -14,18 +16,22 @@ Angka di awal nama berkas menunjukkan notebook asalnya.
 | `02_wordcloud.png` | *Word cloud* per kategori |
 | `02_jaccard_kategori.png` | Kemiripan kosakata antarkategori |
 
-## 03: *preprocessing*
+## *Preprocessing* (`03_preprocessing.ipynb`)
 
 | Berkas | Isi |
 |---|---|
 | `03_panjang_teks.png` | Panjang teks sebelum dan sesudah *preprocessing* |
 | `03_top_kata_per_kategori.png` | Kata tersering setelah *preprocessing* |
-| `03_distribusi_kategori.png` | Distribusi kategori setelah *cleaning* |
+| `03_distribusi_kategori.png` | Sebaran kategori setelah pembersihan |
 
-## 04: pemodelan
+## Pemodelan (`04_modeling_skenario.ipynb`)
 
 | Berkas | Isi |
 |---|---|
-| `04_skenario1.png` sampai `04_skenario4.png` | Perbandingan hasil skenario 1 sampai 4 |
+| `04_skenario1.png` sampai `04_skenario4.png` | F1-macro Skenario 1 sampai 4 |
 | `04_skenario3_confusion.png` | *Confusion matrix* tiap algoritma |
 | `04_final_confusion.png` | *Confusion matrix* model final |
+
+---
+
+*Kembali ke [README utama](../../README.md).*

@@ -1,6 +1,11 @@
-# data/summary
+# data/summary: Ringkasan untuk Aplikasi
 
-`eda_summary.json` adalah ringkasan untuk tab Eksplorasi data di aplikasi online. Berkas ini tidak memuat isi artikel.
+Folder ini berisi [`eda_summary.json`](eda_summary.json), ringkasan yang dibaca *tab* Eksplorasi data pada aplikasi daring. Berkas ini tidak memuat isi artikel.
+
+> Jalankan semua perintah dari folder utama repositori.
+> Gambaran umum proyek dan hasil model ada di [README utama](../../README.md).
+
+## Isi Berkas
 
 | Kunci | Isi |
 |---|---|
@@ -8,12 +13,16 @@
 | `rata_token` | Rata-rata token per artikel setelah *preprocessing* (sekitar 243) |
 | `distribusi` | Jumlah artikel per kategori |
 | `kata` | 100 kata tersering per kategori beserta frekuensinya |
-| `contoh` | 20 contoh berita per kategori (tanggal, judul, URL) |
+| `contoh` | 20 contoh berita per kategori: tanggal, judul, dan URL |
 
-Distribusi: Ekonomi 1.539, Olahraga 1.523, Nasional 1.516, Hiburan 1.501, Teknologi 1.416, Internasional 1.259.
-
-Buat ulang dari akar repo (memerlukan `data/processed/news_clean.csv`):
+## Membuat Ulang
 
 ```bash
 python src/build_eda_summary.py
 ```
+
+Perintah ini memerlukan `data/processed/news_clean.csv`.
+
+---
+
+*Kembali ke [README utama](../../README.md).*

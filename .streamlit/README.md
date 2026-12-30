@@ -1,5 +1,18 @@
-# .streamlit
+# .streamlit: Tema Aplikasi
 
-`config.toml` mengatur tema aplikasi Streamlit: warna merah, hitam, dan putih, font, serta warna grafik. Streamlit membacanya otomatis saat aplikasi dijalankan dari akar repo.
+Folder ini berisi [`config.toml`](config.toml), pengaturan tema yang dibaca Streamlit secara otomatis saat aplikasi dijalankan dari folder utama repositori.
 
-Warnanya harus sama dengan `app/tokens.css`.
+> Gambaran umum proyek dan hasil model ada di [README utama](../README.md).
+
+## Pengaturan
+
+| Bagian | Isi |
+|---|---|
+| `[client]` | Bilah alat ringkas untuk pengunjung |
+| `[theme]` | Warna merah, hitam, dan putih, fon, serta warna grafik |
+
+Warna di `config.toml` harus sama dengan [`app/tokens.css`](../app/tokens.css).
+
+---
+
+*Kembali ke [README utama](../README.md).*
