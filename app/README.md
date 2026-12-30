@@ -22,7 +22,7 @@ Folder ini berisi aplikasi yang mengelompokkan teks berita ke dalam enam kategor
 | Klasifikasi | Mengklasifikasikan teks yang diketik atau ditempel, atau berkas `.txt` dan `.csv` yang diunggah |
 | Evaluasi model | Menampilkan metrik, parameter terbaik, *confusion matrix*, *classification report*, dan hasil lima skenario |
 | Eksplorasi data | Menampilkan jumlah berita, sebaran per kategori, *word cloud*, kata terbanyak, dan contoh berita |
-| Tentang | Memuat ringkasan *dataset*, tahapan *text mining*, dan jumlah data pada tiap tahap pembersihan |
+| Tentang | Memuat gambaran proyek, temuan utama, ringkasan *dataset*, tahapan pengerjaan, batasan, dan profil kelompok |
 
 Satu berkas `.txt` berisi satu berita. Berkas `.csv` berisi satu berita per baris, dengan kolom `isi`, `teks`, `text`, atau `judul`. Hasilnya dapat diunduh sebagai `.csv`.
 
